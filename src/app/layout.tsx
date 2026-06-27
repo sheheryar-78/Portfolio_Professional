@@ -5,6 +5,9 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { HomePage } from "@/components/HomePage";
 import "./globals.css";
 
+const isProd = process.env.NODE_ENV === "production";
+const basePath = isProd ? "/Portfolio_Professional" : "";
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 
@@ -26,13 +29,13 @@ export const metadata: Metadata = {
     description: "Building AI automations, CRM systems & premium websites. Starting from $100.",
     type: "website",
     locale: "en_US",
-    images: ["/images/profile.png"],
+    images: [`${basePath}/images/profile.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "Muhammad Sheheryar Subhani | Python Developer",
     description: "AI automations, CRM systems & web development.",
-    images: ["/images/profile.png"],
+    images: [`${basePath}/images/profile.png`],
   },
   robots: { index: true, follow: true },
 };
